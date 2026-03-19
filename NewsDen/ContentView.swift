@@ -1,66 +1,38 @@
-//
-//  ContentView.swift
-//  NewsDen
-//
-//  Created by Allen Russell on 3/14/26.
-//
-
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage("selectedTheme") private var selectedThemeRawValue = AppTheme.system.rawValue
+
+    @StateObject private var savedViewModel = SavedViewModel()
+    @StateObject private var settingsViewModel = SettingsViewModel()
+
+    private var selectedTheme: AppTheme {
+        AppTheme(rawValue: selectedThemeRawValue) ?? .system
+    }
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        Group {
+            if hasCompletedOnboarding {
+                AppShellView(
+                    savedViewModel: savedViewModel,
+                    settingsViewModel: settingsViewModel
+                )
+            } else {
+                OnboardingView {
+                    withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
+                        hasCompletedOnboarding = true
                     }
-                }
-                .onDelete(perform: deleteItems)
-            }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
-            .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+                    settingsViewModel.loadPreferences()
                 }
             }
-        } detail: {
-            Text("Select an item")
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
-        }
+        .preferredColorScheme(selectedTheme.colorScheme)
     }
 }
 
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }

@@ -1,0 +1,5 @@
+// Configuration settings file format
+// Copy this file to Config.xcconfig and replace with your actual key
+// Get a free API key at https://newsapi.org/register
+
+NEWS_API_KEY = YOUR_API_KEY_HERE
