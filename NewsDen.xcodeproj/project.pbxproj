@@ -27,6 +27,7 @@
 		1345DA0A2F65A8710035A20D /* NewsDen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NewsDen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1345DA192F65A8730035A20D /* NewsDenTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NewsDenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1345DA232F65A8730035A20D /* NewsDenUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NewsDenUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFGFILE0001 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +76,7 @@
 		1345DA012F65A8710035A20D = {
 			isa = PBXGroup;
 			children = (
+				CFGFILE0001 /* Config.xcconfig */,
 				1345DA0C2F65A8710035A20D /* NewsDen */,
 				1345DA1C2F65A8730035A20D /* NewsDenTests */,
 				1345DA262F65A8730035A20D /* NewsDenUITests */,
@@ -271,6 +273,7 @@
 /* Begin XCBuildConfiguration section */
 		1345DA2B2F65A8730035A20D /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CFGFILE0001 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -333,6 +336,7 @@
 		};
 		1345DA2C2F65A8730035A20D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CFGFILE0001 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -397,7 +401,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -441,7 +446,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
